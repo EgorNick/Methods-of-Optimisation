@@ -38,7 +38,6 @@ def run_algorithms():
 
     return results
 
-
 def plot_convergence(results):
     """Построение графика сходимости."""
 
@@ -52,6 +51,16 @@ def plot_convergence(results):
             np.maximum(history, 1e-12),
             label=name
         )
+
+        if name == "Hybrid SA + Tabu" and "switches" in result:
+            for sw in result["switches"]:
+                plt.axvline(
+                    sw["nfe"],
+                    linestyle="--",
+                    alpha=0.25,
+                    color="gray",
+                    linewidth=0.8
+                )
 
     plt.xlabel("Количество вычислений функции (NFE)")
     plt.ylabel("Лучшее значение целевой функции")

@@ -1,6 +1,5 @@
 import numpy as np
 
-
 def levy_n13(x):
     x1 = x[0]
     x2 = x[1]

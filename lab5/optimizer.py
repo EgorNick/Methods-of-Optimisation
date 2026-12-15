@@ -35,7 +35,6 @@ def optimize(
     if max_tabu < 1 or candidates_count < 1 or switch_interval < 1:
         raise ValueError("Параметры поиска должны быть положительными")
 
-    # Начальная точка
     current_x = rng.uniform(lower, upper)
     current_f = float(f(current_x))
     nfe = 1
@@ -46,7 +45,6 @@ def optimize(
     temperature = initial_temperature
     tabu_zones = []
 
-    # Начальное состояние истории после первого вычисления
     history = [best_f]
     snapshots = [current_x.copy()]
     switches = []
@@ -54,7 +52,6 @@ def optimize(
 
     while nfe < max_nfe:
 
-        # Чередование методов по числу вычислений функции
         phase = nfe // switch_interval
 
         if phase % 2 == 0:
@@ -70,26 +67,19 @@ def optimize(
             })
             previous_method = method
 
-        phase_end = min(
-            (phase + 1) * switch_interval,
-            max_nfe
-        )
+        phase_end = min((phase + 1) * switch_interval, max_nfe)
 
         # ---------------------------------
         # 1. SIMULATED ANNEALING
         # ---------------------------------
         if method == "Simulated Annealing":
 
-            candidate_x = current_x + rng.normal(
-                0,
-                step_size * widths
-            )
+            candidate_x = current_x + rng.normal(0, step_size)
             candidate_x = np.clip(candidate_x, lower, upper)
 
             candidate_f = float(f(candidate_x))
             nfe += 1
 
-            # Обновляем лучшее решение независимо от принятия шага
             if candidate_f < best_f:
                 best_x = candidate_x.copy()
                 best_f = candidate_f
@@ -102,9 +92,7 @@ def optimize(
             if delta < 0:
                 accept = True
             else:
-                probability = np.exp(
-                    -delta / max(temperature, 1e-12)
-                )
+                probability = np.exp(-delta / max(temperature, 1e-12))
                 accept = rng.random() < probability
 
             if accept:
@@ -118,18 +106,6 @@ def optimize(
         # ---------------------------------
         else:
 
-            # Запоминаем исследуемую область
-            already_known = any(
-                np.linalg.norm(current_x - zone) < tabu_radius * 0.5
-                for zone in tabu_zones
-            )
-
-            if not already_known:
-                tabu_zones.append(current_x.copy())
-
-                if len(tabu_zones) > max_tabu:
-                    tabu_zones.pop(0)
-
             batch_size = min(
                 candidates_count,
                 phase_end - nfe,
@@ -139,20 +115,12 @@ def optimize(
             candidates = []
 
             for _ in range(batch_size):
-                candidate_x = current_x + rng.normal(
-                    0,
-                    step_size * widths
-                )
-                candidate_x = np.clip(
-                    candidate_x,
-                    lower,
-                    upper
-                )
+                candidate_x = current_x + rng.normal(0, step_size)
+                candidate_x = np.clip(candidate_x, lower, upper)
 
                 candidate_f = float(f(candidate_x))
                 nfe += 1
 
-                # Критерий аспирации: разрешаем новый глобальный рекорд
                 aspiration = candidate_f < best_f
 
                 if aspiration:
@@ -162,22 +130,43 @@ def optimize(
                 history.append(best_f)
                 snapshots.append(candidate_x.copy())
 
-                candidates.append(
-                    (candidate_x, candidate_f, aspiration)
-                )
+                candidates.append((candidate_x, candidate_f, aspiration))
 
             candidates.sort(key=lambda item: item[1])
+
+            selected = None
 
             for candidate_x, candidate_f, aspiration in candidates:
                 forbidden = any(
                     np.linalg.norm(candidate_x - zone) < tabu_radius
                     for zone in tabu_zones
                 )
-
                 if not forbidden or aspiration:
-                    current_x = candidate_x.copy()
-                    current_f = candidate_f
+                    selected = (candidate_x, candidate_f)
                     break
+
+            if selected is not None:
+                current_x, current_f = selected
+
+                tabu_zones.append(current_x.copy())
+                if len(tabu_zones) > max_tabu:
+                    tabu_zones.pop(0)
+
+            elif nfe < phase_end and nfe < max_nfe:
+                current_x = rng.uniform(lower, upper)
+                current_f = float(f(current_x))
+                nfe += 1
+
+                if current_f < best_f:
+                    best_x = current_x.copy()
+                    best_f = current_f
+
+                history.append(best_f)
+                snapshots.append(current_x.copy())
+
+                tabu_zones.append(current_x.copy())
+                if len(tabu_zones) > max_tabu:
+                    tabu_zones.pop(0)
 
     return {
         "x": best_x,

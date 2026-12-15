@@ -45,7 +45,7 @@ def simulated_annealing(
     while nfe < max_nfe:
         candidate_x = current_x + rng.normal(
             loc=0.0,
-            scale=step_size * widths
+            scale=step_size
         )
 
         candidate_x = np.clip(candidate_x, lower, upper)

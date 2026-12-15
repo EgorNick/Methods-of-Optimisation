@@ -18,7 +18,6 @@ def load_results():
 
     return data
 
-
 def create_boxplot(data):
     names = list(data.keys())
     values = [data[name] for name in names]
@@ -31,15 +30,15 @@ def create_boxplot(data):
         showmeans=True
     )
 
-    plt.ylabel("Значение целевой функции")
+    plt.yscale("log")
+    plt.ylabel("Значение целевой функции (лог. шкала)")
     plt.title("Сравнение алгоритмов: Boxplot")
-    plt.grid(axis="y", alpha=0.3)
+    plt.grid(axis="y", alpha=0.3, which="both")
     plt.tight_layout()
 
     plt.savefig("img/boxplot.png", dpi=300)
-    plt.show()
-
-
+    plt.close()
+    
 def main():
     data = load_results()
     create_boxplot(data)

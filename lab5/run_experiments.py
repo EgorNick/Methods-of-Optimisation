@@ -18,7 +18,6 @@ ALGORITHMS = {
     "Hybrid SA + Tabu": optimize
 }
 
-
 def run_experiments():
     all_results = {}
 
