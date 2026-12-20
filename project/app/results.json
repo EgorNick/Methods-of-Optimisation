@@ -1,0 +1,49 @@
+{
+    "calculation_date": "2026-12-20T22:17:10",
+    "input_parameters": {
+        "demand": {
+            "mean_per_day": 40,
+            "std_per_day": 8
+        },
+        "lead_time": {
+            "mean_days": 5,
+            "std_days": 1
+        },
+        "costs": {
+            "order": 1500,
+            "purchase_per_unit": 500,
+            "holding_per_unit_year": 20,
+            "shortage_per_unit": 100
+        },
+        "constraints": {
+            "warehouse_capacity": 1500,
+            "budget": 600000,
+            "service_level": 0.95
+        },
+        "simulation": {
+            "working_days_per_year": 300,
+            "number_of_simulations": 100000,
+            "random_seed": 42
+        }
+    },
+    "demand_statistics": {
+        "mean": 199.7550702212093,
+        "std": 45.4146545816474,
+        "quantile": 275.505872577857,
+        "max": 422.6022792741165
+    },
+    "inventory_parameters": {
+        "reorder_point": 275.505872577857,
+        "safety_stock": 75.75080235664771
+    },
+    "optimization_results": {
+        "quantity": 1200,
+        "order_cost": 15000.0,
+        "holding_cost": 13515.016047132955,
+        "shortage_cost": 1021.1566504661042,
+        "total_cost": 29536.17269759906,
+        "max_quantity": 1200,
+        "shortage_per_order": 1.0211566504661043,
+        "theoretical_quantity": 1386.5564532524209
+    }
+}
