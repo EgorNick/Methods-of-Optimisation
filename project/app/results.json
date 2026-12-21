@@ -1,5 +1,5 @@
 {
-    "calculation_date": "2026-12-20T22:17:10",
+    "calculation_date": "2026-12-21T01:40:28",
     "input_parameters": {
         "demand": {
             "mean_per_day": 40,
@@ -43,6 +43,7 @@
         "shortage_cost": 1021.1566504661042,
         "total_cost": 29536.17269759906,
         "max_quantity": 1200,
+        "iterations": 1200,
         "shortage_per_order": 1.0211566504661043,
         "theoretical_quantity": 1386.5564532524209
     }

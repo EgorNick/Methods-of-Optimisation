@@ -87,7 +87,8 @@ def optimize_order_quantity(config, lead_time_demands, reorder_data):
             }
 
     best_result["max_quantity"] = max_quantity
+    best_result["iterations"] = max_quantity
     best_result["shortage_per_order"] = shortage_per_order
     best_result["theoretical_quantity"] = theoretical_quantity
-
+    
     return best_result
